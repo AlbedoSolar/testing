@@ -1,0 +1,46 @@
+{
+  "description": "Integration flow spot checks (Deno) — calculatePayment, calculateLease, serviciosTable, combineLeaseServe",
+  "calculatePayment": [
+    {
+      "label": "basic 60mo 18%",
+      "input": { "startingBalance": 10000, "annualRate": 0.18, "term": 60, "gracePeriod": 3, "opDeComp": 0 },
+      "expected": { "length": 60, "zeroIndices": [0, 1, 2] }
+    },
+    {
+      "label": "63mo with opDeComp",
+      "input": { "startingBalance": 50000, "annualRate": 0.18, "term": 63, "gracePeriod": 3, "opDeComp": 500 },
+      "expected": { "length": 63 }
+    }
+  ],
+  "calculateLease": [
+    {
+      "label": "basic 60mo",
+      "input": { "retailPrice": 10000, "annualRate": 0.18, "term": 60, "gracePeriod": 3, "opDeComp": 0, "downpayment": 0 },
+      "expected": { "rowCount": 61, "month0StartingPrincipal": 10000, "month0InterestAccrued": 0, "lastEndingPrincipalNearZero": true }
+    },
+    {
+      "label": "with down payment",
+      "input": { "retailPrice": 10000, "annualRate": 0.18, "term": 60, "gracePeriod": 3, "opDeComp": 0, "downpayment": 1000 },
+      "expected": { "rowCount": 61, "month0DownPayment": 1000, "month0EndingPrincipal": 9000 }
+    }
+  ],
+  "serviciosTable": [
+    {
+      "label": "basic 60mo",
+      "input": { "term": 60, "gracePeriod": 3, "installationCostSinIva": 10000, "legalFeeSinIva": 300 },
+      "expected": { "rowCount": 61, "month0LegalFee": 300, "month1LegalFee": 0, "insuranceStartsAtMonth": 4 }
+    }
+  ],
+  "combineLeaseServe": [
+    {
+      "label": "merges with commission at month 1 and 3",
+      "input": {
+        "retailPrice": 10000, "annualRate": 0.18, "term": 12, "gracePeriod": 3,
+        "installationCostSinIva": 10000, "legalFeeSinIva": 300,
+        "commissionSchedule": [0,800,0,200,0,0,0,0,0,0,0,0,0],
+        "installationSchedule": [0.5, 0.4, 0.1]
+      },
+      "expected": { "rowCount": 13, "month1Commission": 800, "month3Commission": 200, "month5Commission": 0 }
+    }
+  ]
+}

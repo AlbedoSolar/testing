@@ -1,0 +1,12 @@
+{
+  "description": "Solar tax rate priority resolution (Python only)",
+  "cases": [
+    { "label": "default 10%",                        "input": {}, "expected": 0.10 },
+    { "label": "override wins",                       "input": { "overrides": { "solar_tax_rate": 0.15 } }, "expected": 0.15 },
+    { "label": "override null falls through",         "input": { "overrides": { "solar_tax_rate": null } }, "expected": 0.10 },
+    { "label": "explicit config param",               "input": { "explicitConfig": { "defaultSolarTaxRate": 0.12 } }, "expected": 0.12 },
+    { "label": "inputs config used",                  "input": { "inputsConfig": { "defaultSolarTaxRate": 0.08 } }, "expected": 0.08 },
+    { "label": "explicit config beats inputs config", "input": { "inputsConfig": { "defaultSolarTaxRate": 0.08 }, "explicitConfig": { "defaultSolarTaxRate": 0.12 } }, "expected": 0.12 },
+    { "label": "override beats explicit config",      "input": { "overrides": { "solar_tax_rate": 0.20 }, "explicitConfig": { "defaultSolarTaxRate": 0.12 } }, "expected": 0.20 }
+  ]
+}

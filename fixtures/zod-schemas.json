@@ -1,0 +1,64 @@
+{
+  "description": "Zod schema validation payloads (Vitest)",
+  "client": {
+    "valid": [
+      { "label": "full payload",       "data": { "legal_name": "Acme Corp", "email": "contact@acme.com", "client_reference": "CLI-001", "tax_number": "12345", "parent_client_id": "42" } },
+      { "label": "minimal required",   "data": { "legal_name": "Acme Corp", "email": "contact@acme.com", "client_reference": "CLI-001" } },
+      { "label": "nullables as null",   "data": { "legal_name": "Acme Corp", "email": "contact@acme.com", "client_reference": "CLI-001", "tax_number": null, "parent_client_id": null } }
+    ],
+    "invalid": [
+      { "label": "empty legal_name",      "data": { "legal_name": "", "email": "a@b.com", "client_reference": "CLI-001" } },
+      { "label": "missing legal_name",    "data": { "email": "a@b.com", "client_reference": "CLI-001" } },
+      { "label": "invalid email",         "data": { "legal_name": "Test", "email": "not-an-email", "client_reference": "CLI-001" } },
+      { "label": "empty email",           "data": { "legal_name": "Test", "email": "", "client_reference": "CLI-001" } },
+      { "label": "empty client_reference","data": { "legal_name": "Test", "email": "a@b.com", "client_reference": "" } }
+    ]
+  },
+  "projectWizard": {
+    "valid": [
+      { "label": "with site_id",     "data": { "name": "Solar Alpha", "project_reference": "CLI-001-01", "site_id": "42", "country_id": "1", "department_id": "5", "municipality_id": "10" } },
+      { "label": "with site_name",   "data": { "name": "Solar Alpha", "project_reference": "CLI-001-01", "site_id": "new", "site_name": "New Site", "country_id": "1", "department_id": "5", "municipality_id": "10" } },
+      { "label": "social impact",    "data": { "name": "Solar Alpha", "project_reference": "CLI-001-01", "site_id": "1", "country_id": "1", "department_id": "5", "municipality_id": "10", "women_led": "true", "rural_area": "true" } }
+    ],
+    "invalid": [
+      { "label": "missing site_id",       "data": { "name": "Solar Alpha", "project_reference": "REF", "country_id": "1", "department_id": "5", "municipality_id": "10" } },
+      { "label": "empty site_id",         "data": { "name": "Solar Alpha", "project_reference": "REF", "site_id": "", "country_id": "1", "department_id": "5", "municipality_id": "10" } },
+      { "label": "missing location fields","data": { "name": "Test", "project_reference": "REF", "site_id": "1" } }
+    ]
+  },
+  "projectEdit": {
+    "valid": [
+      { "label": "without site_id", "data": { "name": "Solar Alpha", "project_reference": "CLI-001-01", "country_id": "1", "department_id": "5", "municipality_id": "10" } },
+      { "label": "extra site_id ignored", "data": { "name": "Solar Alpha", "project_reference": "CLI-001-01", "site_id": "42", "country_id": "1", "department_id": "5", "municipality_id": "10" } }
+    ],
+    "invalid": [
+      { "label": "empty name",       "data": { "name": "", "project_reference": "REF", "country_id": "1", "department_id": "5", "municipality_id": "10" } },
+      { "label": "missing country",  "data": { "name": "Test", "project_reference": "REF", "department_id": "5", "municipality_id": "10" } }
+    ]
+  },
+  "estimateWizard": {
+    "valid": [
+      { "label": "minimal",        "data": { "estimate_reference": "CLI-001-01-01", "monthly_solar_production_kwh_partner_estimate": 500, "price_of_electricity_per_kwh_project_input_currency": 0.12, "project_currency": "USD", "electricity_price_currency": "USD" } },
+      { "label": "string coercion","data": { "estimate_reference": "CLI-001-01-01", "monthly_solar_production_kwh_partner_estimate": "500", "price_of_electricity_per_kwh_project_input_currency": "0.12", "project_currency": "USD", "electricity_price_currency": "USD" } },
+      { "label": "Add margin",     "data": { "estimate_reference": "CLI-001-01-01", "monthly_solar_production_kwh_partner_estimate": 500, "price_of_electricity_per_kwh_project_input_currency": 0.12, "project_currency": "USD", "electricity_price_currency": "USD", "quote_margin_type": "Add" } },
+      { "label": "Subtract margin","data": { "estimate_reference": "CLI-001-01-01", "monthly_solar_production_kwh_partner_estimate": 500, "price_of_electricity_per_kwh_project_input_currency": 0.12, "project_currency": "USD", "electricity_price_currency": "USD", "quote_margin_type": "Subtract" } }
+    ],
+    "invalid": [
+      { "label": "negative solar",          "data": { "estimate_reference": "REF", "monthly_solar_production_kwh_partner_estimate": -1, "price_of_electricity_per_kwh_project_input_currency": 0.12, "project_currency": "USD", "electricity_price_currency": "USD" } },
+      { "label": "missing reference",       "data": { "monthly_solar_production_kwh_partner_estimate": 500, "price_of_electricity_per_kwh_project_input_currency": 0.12, "project_currency": "USD", "electricity_price_currency": "USD" } },
+      { "label": "missing elec currency",   "data": { "estimate_reference": "REF", "monthly_solar_production_kwh_partner_estimate": 500, "price_of_electricity_per_kwh_project_input_currency": 0.12, "project_currency": "USD" } },
+      { "label": "invalid margin type",     "data": { "estimate_reference": "REF", "monthly_solar_production_kwh_partner_estimate": 500, "price_of_electricity_per_kwh_project_input_currency": 0.12, "project_currency": "USD", "electricity_price_currency": "USD", "quote_margin_type": "Invalid" } }
+    ]
+  },
+  "estimateEdit": {
+    "valid": [
+      { "label": "minimal",        "data": { "estimate_reference": "CLI-001-01-01", "monthly_solar_production_kwh_partner_estimate": 500, "price_of_electricity_per_kwh_project_input_currency": 0.12, "project_currency": "USD", "electricity_price_currency": "USD" } },
+      { "label": "all nulls",      "data": { "estimate_reference": "CLI-001-01-01", "monthly_solar_production_kwh_partner_estimate": 500, "price_of_electricity_per_kwh_project_input_currency": 0.12, "project_currency": "USD", "electricity_price_currency": "USD", "monthly_solar_savings_partner_estimate_project_currency": null, "year_1_solar_savings": null, "provider_id": null, "solar_savings_currency": null, "energy_consumption_baseline_monthly_kwh": null, "current_power_bill_amount_project_currency": null, "number_of_meters_to_install": null, "quote_margin_type": null } }
+    ],
+    "invalid": [
+      { "label": "empty reference",        "data": { "estimate_reference": "", "monthly_solar_production_kwh_partner_estimate": 500, "price_of_electricity_per_kwh_project_input_currency": 0.12, "project_currency": "USD", "electricity_price_currency": "USD" } },
+      { "label": "meters not integer",     "data": { "estimate_reference": "REF", "monthly_solar_production_kwh_partner_estimate": 500, "price_of_electricity_per_kwh_project_input_currency": 0.12, "project_currency": "USD", "electricity_price_currency": "USD", "number_of_meters_to_install": 2.5 } },
+      { "label": "meters less than 1",     "data": { "estimate_reference": "REF", "monthly_solar_production_kwh_partner_estimate": 500, "price_of_electricity_per_kwh_project_input_currency": 0.12, "project_currency": "USD", "electricity_price_currency": "USD", "number_of_meters_to_install": 0 } }
+    ]
+  }
+}

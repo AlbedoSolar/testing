@@ -1,0 +1,45 @@
+{
+  "description": "Retail price component calculations for calculateRetailPriceComponents",
+  "cases": [
+    {
+      "label": "Add margin basic (0.80)",
+      "input": { "technicalProjectPrice": 10000, "margin": 0.80, "marginType": "Add", "commission": 0.05 },
+      "expected": { "baseRetail": 50000, "afterDiscount": 50000, "commission": 2232.14, "finalRetail": 52232.14 }
+    },
+    {
+      "label": "Add margin=1.0 passthrough",
+      "input": { "technicalProjectPrice": 10000, "margin": 1.0, "marginType": "Add", "commission": 0.0 },
+      "expected": { "baseRetail": 10000, "afterDiscount": 10000, "commission": 0, "finalRetail": 10000 }
+    },
+    {
+      "label": "empty string marginType treated as Add",
+      "input": { "technicalProjectPrice": 10000, "margin": 0.80, "marginType": "", "commission": 0.0 },
+      "expected": { "baseRetail": 50000, "afterDiscount": 50000, "commission": 0, "finalRetail": 50000 }
+    },
+    {
+      "label": "Subtract margin — no markup, no commission added",
+      "input": { "technicalProjectPrice": 10000, "margin": 0.80, "marginType": "Subtract", "commission": 0.05 },
+      "expected": { "baseRetail": 10000, "afterDiscount": 10000, "finalRetailEqualsAfterDiscount": true }
+    },
+    {
+      "label": "percentage discount 10%",
+      "input": { "technicalProjectPrice": 10000, "margin": 0.80, "marginType": "Add", "commission": 0.0, "discountType": "%", "discountPercent": 0.10 },
+      "expected": { "baseRetail": 50000, "afterDiscount": 45000 }
+    },
+    {
+      "label": "fixed amount discount (Monto)",
+      "input": { "technicalProjectPrice": 10000, "margin": 0.80, "marginType": "Add", "commission": 0.0, "discountType": "Monto", "discountAmount": 2000 },
+      "expected": { "baseRetail": 50000, "afterDiscount": 48000 }
+    },
+    {
+      "label": "no discount defaults to zero",
+      "input": { "technicalProjectPrice": 10000, "margin": 0.80, "marginType": "Add", "commission": 0.0 },
+      "expected": { "baseRetail": 50000, "afterDiscount": 50000 }
+    },
+    {
+      "label": "override returns flat",
+      "input": { "technicalProjectPrice": 10000, "margin": 0.80, "marginType": "Add", "commission": 0.05, "overrides": { "retail_price_project_currency": 12345 } },
+      "expected": { "baseRetail": 12345, "afterDiscount": 12345, "commission": 0, "finalRetail": 12345 }
+    }
+  ]
+}

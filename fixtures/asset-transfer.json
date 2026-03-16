@@ -1,0 +1,11 @@
+{
+  "description": "Asset transfer value calculation (Python only)",
+  "cases": [
+    { "label": "1% of 100k",          "input": { "retailPrice": 100000, "percentage": 0.01 }, "expected": 1000 },
+    { "label": "2% of 50k",           "input": { "retailPrice": 50000,  "percentage": 0.02 }, "expected": 1000 },
+    { "label": "zero percentage",      "input": { "retailPrice": 100000, "percentage": 0.0 },  "expected": 0 },
+    { "label": "zero retail",          "input": { "retailPrice": 0,      "percentage": 0.01 }, "expected": 0 },
+    { "label": "override",             "input": { "retailPrice": 100000, "percentage": 0.01, "overrides": { "asset_transfer_value_project_currency": 555 } }, "expected": 555 },
+    { "label": "override null passes", "input": { "retailPrice": 100000, "percentage": 0.01, "overrides": { "asset_transfer_value_project_currency": null } }, "expected": 1000 }
+  ]
+}

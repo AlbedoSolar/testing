@@ -1,0 +1,35 @@
+{
+  "description": "Commission payout schedule scenarios for buildCommissionCostsSchedule",
+  "cases": [
+    {
+      "label": "basic 80/20 split",
+      "input": { "loanTerm": 60, "gracePeriod": 3, "retailPrice": 100000, "commissionPercentages": [0.05] },
+      "expected": { "length": 61, "total": 5000, "spotChecks": { "0": 0, "1": 4000, "3": 1000 } }
+    },
+    {
+      "label": "multiple percentages summed",
+      "input": { "loanTerm": 60, "gracePeriod": 3, "retailPrice": 100000, "commissionPercentages": [0.03, 0.02, 0.01] },
+      "expected": { "length": 61, "total": 6000, "spotChecks": { "1": 4800, "3": 1200 } }
+    },
+    {
+      "label": "grace=first month — all combined",
+      "input": { "loanTerm": 60, "gracePeriod": 1, "retailPrice": 100000, "commissionPercentages": [0.05] },
+      "expected": { "length": 61, "total": 5000, "spotChecks": { "1": 5000 } }
+    },
+    {
+      "label": "grace < first month — clamped",
+      "input": { "loanTerm": 60, "gracePeriod": 0, "retailPrice": 100000, "commissionPercentages": [0.05] },
+      "expected": { "length": 61, "total": 5000, "spotChecks": { "1": 5000 } }
+    },
+    {
+      "label": "empty percentages",
+      "input": { "loanTerm": 12, "gracePeriod": 3, "retailPrice": 100000, "commissionPercentages": [] },
+      "expected": { "length": 13, "total": 0 }
+    },
+    {
+      "label": "short loan — final month clamped to term",
+      "input": { "loanTerm": 2, "gracePeriod": 6, "retailPrice": 100000, "commissionPercentages": [0.05] },
+      "expected": { "length": 3, "total": 5000, "spotChecks": { "1": 4000, "2": 1000 } }
+    }
+  ]
+}

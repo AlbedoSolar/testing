@@ -1,0 +1,30 @@
+{
+  "description": "Legal fee tier boundaries for calculateLegalFee (USD, GTQ, fallback %)",
+  "cases": [
+    { "label": "USD zero",              "input": { "retailPrice": 0,         "projectCurrency": "USD" }, "expected": 150 },
+    { "label": "USD below boundary",    "input": { "retailPrice": 5000,      "projectCurrency": "USD" }, "expected": 150 },
+    { "label": "USD at 8000",           "input": { "retailPrice": 8000,      "projectCurrency": "USD" }, "expected": 150 },
+    { "label": "USD just above 8000",   "input": { "retailPrice": 8000.01,   "projectCurrency": "USD" }, "expected": 200 },
+    { "label": "USD mid tier",          "input": { "retailPrice": 10000,     "projectCurrency": "USD" }, "expected": 200 },
+    { "label": "USD just below 13000",  "input": { "retailPrice": 12999.99,  "projectCurrency": "USD" }, "expected": 200 },
+    { "label": "USD at 13000",          "input": { "retailPrice": 13000,     "projectCurrency": "USD" }, "expected": 300 },
+    { "label": "USD well above",        "input": { "retailPrice": 50000,     "projectCurrency": "USD" }, "expected": 300 },
+
+    { "label": "GTQ zero",              "input": { "retailPrice": 0,         "projectCurrency": "GTQ" }, "expected": 1175 },
+    { "label": "GTQ below boundary",    "input": { "retailPrice": 30000,     "projectCurrency": "GTQ" }, "expected": 1175 },
+    { "label": "GTQ at 60000",          "input": { "retailPrice": 60000,     "projectCurrency": "GTQ" }, "expected": 1175 },
+    { "label": "GTQ just above 60000",  "input": { "retailPrice": 60000.01,  "projectCurrency": "GTQ" }, "expected": 1600 },
+    { "label": "GTQ mid tier",          "input": { "retailPrice": 80000,     "projectCurrency": "GTQ" }, "expected": 1600 },
+    { "label": "GTQ just below 100000", "input": { "retailPrice": 99999.99,  "projectCurrency": "GTQ" }, "expected": 1600 },
+    { "label": "GTQ at 100000",         "input": { "retailPrice": 100000,    "projectCurrency": "GTQ" }, "expected": 2350 },
+    { "label": "GTQ well above",        "input": { "retailPrice": 200000,    "projectCurrency": "GTQ" }, "expected": 2350 },
+
+    { "label": "HNL fallback 5%",       "input": { "retailPrice": 50000, "projectCurrency": "HNL", "projectCostPartnerContractCurrency": 40000 }, "expected": 2000 },
+    { "label": "HNL custom config 3%",  "input": { "retailPrice": 50000, "projectCurrency": "HNL", "projectCostPartnerContractCurrency": 40000, "legalCostsPercentage": 0.03 }, "expected": 1200 },
+
+    { "label": "override returns value",     "input": { "retailPrice": 50000, "projectCurrency": "USD", "overrides": { "legal_costs_project_currency": 999 } }, "expected": 999 },
+    { "label": "override null falls through","input": { "retailPrice": 50000, "projectCurrency": "USD", "overrides": { "legal_costs_project_currency": null } }, "expected": 300 },
+
+    { "label": "HNL missing cost errors", "input": { "retailPrice": 50000, "projectCurrency": "HNL" }, "shouldError": true }
+  ]
+}

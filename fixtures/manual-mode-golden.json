@@ -1,0 +1,58 @@
+{
+  "description": "Golden KPI fixture — Guatemala USD, 63 months, 18% rate, 3% down. POPULATE expected values from a verified quote run.",
+  "input": {
+    "legal_costs": 300,
+    "purchase_option_percentage": 0.01,
+    "loan_term": 63,
+    "grace_period": 3,
+    "partner_quote_margin_type": "Add",
+    "official_solar_partner_margin_percent": 0.80,
+    "down_payment_percentage": 0.03,
+    "insurance_deflation_rate": 0.96,
+    "maintenance_premium": 0.10,
+    "maintenance_inflation_rate": 0.05,
+    "asset_cost": 10000,
+    "commission_percentages": [0.05],
+    "wacc": 0.10,
+    "risk_free_rate": 0.04,
+    "annual_rate": 0.18,
+    "insurance_percentage": 0.017,
+    "maintenance_cost_per_visit_percentage": 0.028
+  },
+  "config": {
+    "id": null,
+    "asset_expense_month_1": 0.5,
+    "asset_expense_month_2": 0.4,
+    "asset_expense_month_3": 0.1,
+    "commission_first_payout_share": 0.8,
+    "commission_final_payout_share": 0.2,
+    "default_tax_rate": 0.12,
+    "default_insurance_percentage": 0.017,
+    "default_maintenance_percentage": 0.028,
+    "default_premium_with_down_payment": 0.02,
+    "default_premium_without_down_payment": 0.03,
+    "default_time_premium_per_year": 0.01,
+    "default_max_time_premium": 0.06,
+    "maintenance_free_period_months": 24,
+    "maintenance_inflation_start_year": 3,
+    "default_grace_period": 3,
+    "default_country_id": null,
+    "default_risk_level": "Low",
+    "default_target_margin": 0,
+    "default_wacc": 0.1,
+    "default_risk_free_rate": 0.04
+  },
+  "expected": {
+    "_comment": "TODO: Fill these values from a verified quote run",
+    "kpis": {
+      "Income":           { "Leasing": null, "Leasing w Debt": null, "w Servicios": null, "Total w IVA": null },
+      "Expense":          { "Leasing": null, "Leasing w Debt": null, "w Servicios": null, "Total w IVA": null },
+      "Profit":           { "Leasing": null, "Leasing w Debt": null, "w Servicios": null, "Total w IVA": null },
+      "Net Present Value":{ "Leasing": null, "Leasing w Debt": null, "w Servicios": null, "Total w IVA": null },
+      "IRR":              { "Leasing": null, "Leasing w Debt": null, "w Servicios": null, "Total w IVA": null },
+      "Gross Margin":     { "Leasing": null, "Leasing w Debt": null, "w Servicios": null, "Total w IVA": null },
+      "Payback Period":   { "Leasing": null, "Leasing w Debt": null, "w Servicios": null, "Total w IVA": null },
+      "Monthly Payment":  { "Leasing": null, "Leasing w Debt": null, "w Servicios": null, "Total w IVA": null }
+    }
+  }
+}

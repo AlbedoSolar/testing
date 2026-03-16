@@ -1,0 +1,12 @@
+{
+  "name": "zod-schema-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.0",
+    "zod": "^4.1.12"
+  }
+}

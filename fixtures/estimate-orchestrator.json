@@ -1,0 +1,77 @@
+{
+  "description": "calculate_all_estimate_values orchestrator (Python only)",
+  "cases": [
+    {
+      "label": "minimal — no retail price",
+      "input": { "projectCostPartnerContractCurrency": 10000, "projectCurrency": "USD", "partnerContractCurrency": "USD" },
+      "params": {},
+      "expected": { "solarTaxRate": 0.10, "retailPrice": 0, "legalCosts": 0, "commissionCost": 0, "assetTransferValue": 0 }
+    },
+    {
+      "label": "with retail price — legal fee computed",
+      "input": { "projectCostPartnerContractCurrency": 10000, "projectCurrency": "USD", "partnerContractCurrency": "USD" },
+      "params": { "finalRetailPrice": 10000 },
+      "expected": { "retailPrice": 10000, "legalCosts": 200 }
+    },
+    {
+      "label": "asset transfer 1% default",
+      "input": { "projectCostPartnerContractCurrency": 10000, "projectCurrency": "USD", "partnerContractCurrency": "USD" },
+      "params": { "finalRetailPrice": 100000 },
+      "expected": { "assetTransferValue": 1000 }
+    },
+    {
+      "label": "custom asset transfer 2%",
+      "input": { "projectCostPartnerContractCurrency": 10000, "projectCurrency": "USD", "partnerContractCurrency": "USD" },
+      "params": { "finalRetailPrice": 100000, "assetTransferPercentage": 0.02 },
+      "expected": { "assetTransferValue": 2000 }
+    },
+    {
+      "label": "commission computed",
+      "input": { "projectCostPartnerContractCurrency": 10000, "projectCurrency": "USD", "partnerContractCurrency": "USD", "loanTerm": 60, "gracePeriod": 3 },
+      "params": { "finalRetailPrice": 100000, "officialVendorCommissionPercent": 0.05 },
+      "expected": { "commissionCost": 5000 }
+    },
+    {
+      "label": "commission zero without retail",
+      "input": { "projectCostPartnerContractCurrency": 10000, "projectCurrency": "USD", "partnerContractCurrency": "USD", "loanTerm": 60 },
+      "params": { "officialVendorCommissionPercent": 0.05 },
+      "expected": { "commissionCost": 0 }
+    },
+    {
+      "label": "commission zero without loan_term",
+      "input": { "projectCostPartnerContractCurrency": 10000, "projectCurrency": "USD", "partnerContractCurrency": "USD" },
+      "params": { "finalRetailPrice": 100000, "officialVendorCommissionPercent": 0.05 },
+      "expected": { "commissionCost": 0 }
+    },
+    {
+      "label": "commission override",
+      "input": { "projectCostPartnerContractCurrency": 10000, "projectCurrency": "USD", "partnerContractCurrency": "USD", "overrides": { "commission_cost_project_currency": 777 } },
+      "params": {},
+      "expected": { "commissionCost": 777 }
+    },
+    {
+      "label": "retail price override",
+      "input": { "projectCostPartnerContractCurrency": 10000, "projectCurrency": "USD", "partnerContractCurrency": "USD", "overrides": { "retail_price_project_currency": 9999 } },
+      "params": {},
+      "expected": { "retailPrice": 9999 }
+    },
+    {
+      "label": "legal costs override",
+      "input": { "projectCostPartnerContractCurrency": 10000, "projectCurrency": "USD", "partnerContractCurrency": "USD", "overrides": { "legal_costs_project_currency": 42 } },
+      "params": { "finalRetailPrice": 10000 },
+      "expected": { "legalCosts": 42 }
+    },
+    {
+      "label": "solar tax rate override",
+      "input": { "projectCostPartnerContractCurrency": 10000, "projectCurrency": "USD", "partnerContractCurrency": "USD", "overrides": { "solar_tax_rate": 0.15 } },
+      "params": {},
+      "expected": { "solarTaxRate": 0.15 }
+    },
+    {
+      "label": "GTQ legal fee tier",
+      "input": { "projectCostPartnerContractCurrency": 10000, "projectCurrency": "GTQ", "partnerContractCurrency": "GTQ" },
+      "params": { "finalRetailPrice": 80000 },
+      "expected": { "legalCosts": 1600 }
+    }
+  ]
+}
